@@ -1,0 +1,80 @@
+/* ==========================================================================
+   True Liquid Glass Optical Refraction System (Android-Tiered 60fps Edition)
+   - Ultra (Desktop): Convex-squircle SVG bezel refraction + blur(6px) + caustics
+   - Balanced (Mid/High Android): Crisp GPU blur(7px) saturate(1.45) + specular double-rim (no SVG repaint stall)
+   - Lite (Budget/Low-RAM Android): Zero-lag optical gradient + crisp meniscus specular rim
+   ========================================================================== */
+
+.liquid-glass {
+  --lg-x: 50%;
+  --lg-y: 18%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    var(--lg-tint-a) 0%,
+    var(--lg-tint-b) 36%,
+    var(--lg-tint-c) 68%,
+    var(--lg-tint-d) 100%
+  );
+  backdrop-filter: blur(7px) saturate(1.45) contrast(1.06) brightness(1.04);
+  -webkit-backdrop-filter: blur(7px) saturate(1.45) contrast(1.06) brightness(1.04);
+  border: 1px solid var(--lg-border);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 1px 0 0 var(--lg-rim-side),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    inset -1px 0 0 var(--lg-rim-bottom),
+    0 1px 2px var(--shadow-contact),
+    0 14px 32px -12px var(--shadow-ambient);
+}
+
+/* Only enable SVG displacement bezel when device tier confirms zero paint stall */
+@supports (backdrop-filter: url(#liquid-glass-bezel) blur(6px)) {
+  :root[data-svg-bezel='on'] .liquid-glass--bezel {
+    backdrop-filter: url(#liquid-glass-bezel) blur(6px) saturate(1.52) contrast(1.08) brightness(1.05);
+  }
+}
+
+/* Pointer / Touch Specular Caustic Glare */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--lg-x) var(--lg-y),
+    var(--lg-sheen) 0%,
+    var(--lg-sheen-mid) 40%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Budget / Low-RAM Android Tier: Skip expensive backdrop-filter blur while keeping Liquid Glass rim & sheen */
+:root[data-perf-tier='lite'] .liquid-glass,
+:root[data-perf-tier='lite'] .liquid-glass--bezel {
+  background: color-mix(in srgb, var(--bg-elevated) 92%, var(--metallic) 8%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass--bezel {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .liquid-glass::before {
+    display: none;
+  }
+}

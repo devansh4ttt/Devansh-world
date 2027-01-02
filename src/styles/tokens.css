@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Luxury Minimalism Design Tokens (v2.0 Liquid Optics Edition)
+   Pure Obsidian (#08080A), Graphite (#121419), Soft Ivory (#F5F3EE),
+   Warm Architectural Paper (#FAF9F6), Muted Silver (#A6ACB8),
+   Surgical Brushed Platinum (#D5DBE6). Zero neon, zero purple, zero Inter.
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #08080a;
+  --bg-surface: #121419;
+  --bg-elevated: #1a1d24;
+  --bg-track: rgba(245, 243, 238, 0.13);
+  --ink-primary: #f5f3ee;
+  --ink-secondary: #a6acb8;
+  --ink-muted: #707785;
+  --border-hair: rgba(245, 243, 238, 0.12);
+  --border-strong: rgba(245, 243, 238, 0.24);
+  --metallic: #d5dbe6;
+  --metallic-contrast: #08080a;
+  --studio-key: rgba(245, 243, 238, 0.13);
+  --shadow-contact: rgba(0, 0, 0, 0.56);
+  --shadow-ambient: rgba(0, 0, 0, 0.76);
+
+  /* True Liquid Glass optical tokens (Dark) */
+  --lg-tint-a: rgba(255, 255, 255, 0.19);
+  --lg-tint-b: rgba(255, 255, 255, 0.06);
+  --lg-tint-c: rgba(255, 255, 255, 0.02);
+  --lg-tint-d: rgba(255, 255, 255, 0.12);
+  --lg-border: rgba(255, 255, 255, 0.24);
+  --lg-rim-top: rgba(255, 255, 255, 0.64);
+  --lg-rim-side: rgba(255, 255, 255, 0.34);
+  --lg-rim-bottom: rgba(255, 255, 255, 0.18);
+  --lg-sheen: rgba(255, 255, 255, 0.30);
+  --lg-sheen-mid: rgba(255, 255, 255, 0.09);
+
+  /* Brand Typography */
+  --font-display: 'Syne', 'Manrope', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* 6-Step Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.98rem + 0.14vw, 1.0625rem);
+  --text-lg: clamp(1.18rem, 1.08rem + 0.45vw, 1.42rem);
+  --text-xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-monumental: clamp(4.2rem, 16.5vw, 13.5rem);
+
+  /* 4px / 8px Spacing Grid */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+
+  /* Concentric Corners (R_inner = max(0, R_outer - pad)) */
+  --radius-outer: 24px;
+  --pad-frame: 8px;
+  --radius-inner: max(0px, calc(var(--radius-outer) - var(--pad-frame)));
+  --radius-dock-outer: 999px;
+  --pad-dock: 5px;
+  --radius-seg-outer: 18px;
+  --pad-seg: 4px;
+  --radius-seg-inner: max(0px, calc(var(--radius-seg-outer) - var(--pad-seg)));
+  --radius-sm: 10px;
+
+  /* Single Z-Index Scale */
+  --z-base: 1;
+  --z-stage: 10;
+  --z-header: 50;
+  --z-dock: 75;
+  --z-modal: 100;
+  --z-toast: 120;
+
+  --header-h: 64px;
+  --dock-clearance: 92px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+}
+
+:root[data-theme='light'] {
+  --bg-canvas: #f5f3ee;
+  --bg-surface: #ece8df;
+  --bg-elevated: #faf9f6;
+  --bg-track: rgba(14, 15, 18, 0.12);
+  --ink-primary: #0f1115;
+  --ink-secondary: #474c56;
+  --ink-muted: #686e7a;
+  --border-hair: rgba(15, 17, 21, 0.12);
+  --border-strong: rgba(15, 17, 21, 0.24);
+  --metallic: #1e2128;
+  --metallic-contrast: #faf9f6;
+  --studio-key: rgba(255, 253, 248, 0.9);
+  --shadow-contact: rgba(15, 17, 21, 0.12);
+  --shadow-ambient: rgba(15, 17, 21, 0.20);
+
+  --lg-tint-a: rgba(255, 255, 255, 0.76);
+  --lg-tint-b: rgba(255, 255, 255, 0.36);
+  --lg-tint-c: rgba(255, 255, 255, 0.18);
+  --lg-tint-d: rgba(255, 255, 255, 0.56);
+  --lg-border: rgba(255, 255, 255, 0.86);
+  --lg-rim-top: rgba(255, 255, 255, 0.98);
+  --lg-rim-side: rgba(255, 255, 255, 0.72);
+  --lg-rim-bottom: rgba(15, 17, 21, 0.14);
+  --lg-sheen: rgba(255, 255, 255, 0.84);
+  --lg-sheen-mid: rgba(255, 255, 255, 0.28);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 999;
+}
